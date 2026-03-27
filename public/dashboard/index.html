@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopStream API Versioning Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ShopStream API Versioning Lab</p>
+        <h1>See v1, v2, and v3 responses diverge in real time.</h1>
+        <p class="hero-text">
+          This dashboard calls the live API and renders the response contracts side by side so engineers can inspect backward compatibility,
+          transitional fields, and breaking changes without reading every route implementation first.
+        </p>
+      </div>
+      <aside class="hero-panel">
+        <div class="stat-block">
+          <span class="stat-label">Comparison Focus</span>
+          <strong>Backward compatibility in production APIs</strong>
+        </div>
+        <div class="stat-grid">
+          <div>
+            <span class="stat-label">Legacy</span>
+            <strong>v1</strong>
+          </div>
+          <div>
+            <span class="stat-label">Stable</span>
+            <strong>v2</strong>
+          </div>
+          <div>
+            <span class="stat-label">Latest</span>
+            <strong>v3</strong>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <main class="dashboard-layout">
+      <section class="control-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Live compare</p>
+            <h2>Choose a scenario</h2>
+          </div>
+          <button id="refreshButton" class="action-button" type="button">Refresh comparison</button>
+        </div>
+
+        <div class="control-grid">
+          <label class="control-field">
+            <span>Scenario</span>
+            <select id="scenarioSelect">
+              <option value="products-list">Product catalog listing</option>
+              <option value="product-detail">Single product detail</option>
+              <option value="reviews-list">Product reviews</option>
+              <option value="migration-guide">Migration guide metadata</option>
+              <option value="health">Service health</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>Product Id</span>
+            <input id="productIdInput" type="text" value="prod_macbook_001" spellcheck="false">
+          </label>
+
+          <label class="control-field control-field-wide">
+            <span>Why this matters</span>
+            <output id="scenarioDescription" class="scenario-description"></output>
+          </label>
+        </div>
+
+        <div class="callout-row" id="insightsRow"></div>
+      </section>
+
+      <section class="summary-strip">
+        <article class="summary-card summary-card-v1">
+          <p class="summary-label">v1 signal</p>
+          <h3 id="v1SummaryTitle">Legacy contract</h3>
+          <p id="v1SummaryBody">Waiting for response…</p>
+        </article>
+        <article class="summary-card summary-card-v2">
+          <p class="summary-label">v2 signal</p>
+          <h3 id="v2SummaryTitle">Stable contract</h3>
+          <p id="v2SummaryBody">Waiting for response…</p>
+        </article>
+        <article class="summary-card summary-card-v3">
+          <p class="summary-label">v3 signal</p>
+          <h3 id="v3SummaryTitle">Latest contract</h3>
+          <p id="v3SummaryBody">Waiting for response…</p>
+        </article>
+      </section>
+
+      <section class="comparison-grid" id="comparisonGrid">
+        <article class="version-card version-card-v1" data-version="v1">
+          <div class="version-card-head">
+            <div>
+              <p class="version-kicker">Deprecated</p>
+              <h2>v1</h2>
+            </div>
+            <div class="status-pill" id="status-v1">Idle</div>
+          </div>
+          <div class="meta-block">
+            <div>
+              <span class="meta-label">Request</span>
+              <code id="request-v1">/api/v1/...</code>
+            </div>
+            <div>
+              <span class="meta-label">Headers of interest</span>
+              <ul id="headers-v1" class="header-list"></ul>
+            </div>
+          </div>
+          <div>
+            <span class="meta-label">Shape highlights</span>
+            <div id="chips-v1" class="chip-row"></div>
+          </div>
+          <pre id="payload-v1" class="payload-view">Waiting for response…</pre>
+        </article>
+
+        <article class="version-card version-card-v2" data-version="v2">
+          <div class="version-card-head">
+            <div>
+              <p class="version-kicker">Stable</p>
+              <h2>v2</h2>
+            </div>
+            <div class="status-pill" id="status-v2">Idle</div>
+          </div>
+          <div class="meta-block">
+            <div>
+              <span class="meta-label">Request</span>
+              <code id="request-v2">/api/v2/...</code>
+            </div>
+            <div>
+              <span class="meta-label">Headers of interest</span>
+              <ul id="headers-v2" class="header-list"></ul>
+            </div>
+          </div>
+          <div>
+            <span class="meta-label">Shape highlights</span>
+            <div id="chips-v2" class="chip-row"></div>
+          </div>
+          <pre id="payload-v2" class="payload-view">Waiting for response…</pre>
+        </article>
+
+        <article class="version-card version-card-v3" data-version="v3">
+          <div class="version-card-head">
+            <div>
+              <p class="version-kicker">Latest</p>
+              <h2>v3</h2>
+            </div>
+            <div class="status-pill" id="status-v3">Idle</div>
+          </div>
+          <div class="meta-block">
+            <div>
+              <span class="meta-label">Request</span>
+              <code id="request-v3">/api/v3/...</code>
+            </div>
+            <div>
+              <span class="meta-label">Headers of interest</span>
+              <ul id="headers-v3" class="header-list"></ul>
+            </div>
+          </div>
+          <div>
+            <span class="meta-label">Shape highlights</span>
+            <div id="chips-v3" class="chip-row"></div>
+          </div>
+          <pre id="payload-v3" class="payload-view">Waiting for response…</pre>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>

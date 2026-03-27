@@ -1,0 +1,33 @@
+# ── Runtime & build artefacts ────────────────────────────────
+node_modules/
+dist/
+build/
+coverage/
+
+# ── Environment files with secrets ──────────────────────────
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# ── Logs ────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+
+# ── OS artefacts ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE / editor files ───────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+
+# ── Temp & cache ────────────────────────────────────────────
+.cache/
+tmp/
+temp/
